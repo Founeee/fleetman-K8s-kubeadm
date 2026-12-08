@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: fleetman-queue
-          image: supinfo4kube/queue:1.0.1
+          image: supinfo4kube/queue:1.1.0
           ports:
             - name: first-port
               containerPort: 8161

@@ -4,8 +4,8 @@ metadata:
   name: mongodb-storage
 spec:
   storageClassName: standard
-  accesModes:
+  accessModes:
     - ReadWriteOnce
-  ressources:
+  resources:
     requests:
       storage: 1Gi
