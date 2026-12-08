@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fleetman-queue
+spec:
+  type: ClusterIP
+  selector:
+    app: queue
+  ports:
+    - name: first-port
+      port: 8161
+      targetPort: 8161
+    - name: second-port
+      port: 61616
+      targetPort: 61616

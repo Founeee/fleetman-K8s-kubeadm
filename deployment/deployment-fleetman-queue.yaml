@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment-fleetman-queue
+spec:
+  selector:
+    matchLabels:
+      app: queue
+  template:
+    metadata:
+      labels:
+        app: queue
+    spec:
+      containers:
+        - name: fleetman-queue
+          image: supinfo4kube/queue:1.0.1
+          ports:
+            - name: first-port
+              containerPort: 8161
+            - name: second-port
+              containerPort: 61616

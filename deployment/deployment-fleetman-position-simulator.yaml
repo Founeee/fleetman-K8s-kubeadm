@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment-fleetman-position-simulator
+spec:
+  selector:
+    matchLabels:
+      app: fleetman
+  template:
+    metadata:
+      labels:
+        app: fleetman
+    spec:
+      containers:
+        - name: fleetman-position-simulator
+          image: supinfo4kube/position-simulator:1.0.1
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "production-microservice"
