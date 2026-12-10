@@ -19,6 +19,17 @@ spec:
           volumeMounts:
             - name: mongodb-storage
               mountPath: /data/db
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: username
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: password
       volumes:
         - name: mongodb-storage
           persistentVolumeClaim:
